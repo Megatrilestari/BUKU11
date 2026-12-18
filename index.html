@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Book Plagiarisme - Mega Tri Lestari</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Flipbook Library -->
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+<style>
+:root {
+  --navy: #10243b;
+  --gold: #c7a45b;
+  --cream: #f8f5ed;
+}
+
+body {
+  background: linear-gradient(135deg,#101d2d,#253c55);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  color: white;
+}
+
+.header {
+  text-align: center;
+  padding: 30px 15px 15px;
+}
+
+.header h1 {
+  font-family: 'Playfair Display',serif;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.header p {
+  color: #d9e0e8;
+  font-size: 13px;
+}
+
+.book-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+#book {
+  margin: auto;
+}
+
+.page {
+  background: var(--cream);
+  color: #283342;
+  overflow: hidden;
+}
+
+.page-content {
+  height: 100%;
+  padding: 32px 30px 25px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.page-title {
+  font-family: 'Playfair Display',serif;
+  color: var(--navy);
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 10px;
+}
+
+.page p {
+  font-size: 11.5px;
+  line-height: 1.9;
+  text-align: justify;
+  margin-bottom: 11px;
+}
+
+.page h3 {
+  font-family: 'Playfair Display',serif;
+  font-size: 17px;
+  color: var(--navy);
+  margin-top: 10px;
+}
+
+.page-footer {
+  margin-top: auto;
+  border-top: 1px solid #d7c69e;
+  padding-top: 9px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #777;
+}
+
+.cover {
+  background: linear-gradient(145deg,#0b1c30,#193c5b);
+  color: white;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  border: 8px solid var(--gold);
+  outline: 2px solid #f4e4bb;
+  outline-offset: -14px;
+}
+
+.cover .small-label {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+.cover h1 {
+  font-family: 'Playfair Display',serif;
+  font-size: 38px;
+  color: white;
+  letter-spacing: 3px;
+  margin: 25px 0 10px;
+}
+
+.cover .subtitle {
+  color: #e9d8af;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cover .ornament {
+  color: var(--gold);
+  font-size: 40px;
+  margin: 18px 0;
+}
+
+.cover .identity {
+  font-size: 11px;
+  line-height: 2;
+  color: #f0e9dc;
+}
+
+.cover .page-footer {
+  width: 100%;
+  color: #e8d6ac;
+  border-color: var(--gold);
+}
+
+.chapter {
+  background: #eae3d2;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.chapter .number {
+  font-family: 'Playfair Display',serif;
+  color: var(--gold);
+  font-size: 70px;
+}
+
+.chapter h2 {
+  font-family: 'Playfair Display',serif;
+  color: var(--navy);
+  font-size: 25px;
+  text-transform: uppercase;
+  margin: 10px 0;
+}
+
+.chapter p {
+  text-align: center;
+  font-size: 12px;
+  color: #657080;
+}
+
+.toc li {
+  padding: 9px 0;
+  border-bottom: 1px solid #ded8ca;
+  font-size: 12px;
+}
+
+.quote {
+  background: #e9dfc9;
+  border-left: 4px solid var(--gold);
+  padding: 14px;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  margin: 10px 0;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  background: var(--gold);
+  color: #13243a;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.controls button:hover {
+  background: #ead29c;
+}
+
+#page-number {
+  font-size: 12px;
+  color: white;
+  min-width: 100px;
+  text-align: center;
+}
+
+.bottom-credit {
+  text-align: center;
+  color: #cbd4df;
+  font-size: 11px;
+  padding: 15px;
+}
+
+@media(max-width:600px) {
+  .header h1 {font-size: 24px;}
+  .page-content {padding: 23px 19px 18px;}
+  .page-title {font-size: 19px;}
+  .page p {font-size: 10px;line-height: 1.75;}
+  .cover h1 {font-size: 30px;}
+  .controls button {padding: 9px 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>PLAGIARISME</h1>
+  <p>E-BOOK LITERASI DIGITAL DAN AI</p>
+</div>
+
+<div class="book-area">
+  <div id="book">
+
+    <!-- HALAMAN 1: SAMPUL -->
+    <div class="page">
+      <div class="page-content cover">
+        <div class="small-label">E-BOOK EDUKASI</div>
+        <div class="ornament">✦</div>
+        <h1>PLAGIARISME</h1>
+        <div class="subtitle">
+          MEMAHAMI, MENCEGAH, DAN<br>
+          MEMBANGUN BUDAYA KARYA<br>
+          YANG ORISINAL
+        </div>
+        <div class="ornament">❖</div>
+        <div class="identity">
+          TUGAS MATA KULIAH<br>
+          LITERASI DIGITAL DAN AI<br><br>
+          <strong>Mega Tri Lestari</strong><br>
+          NIM: 2021212026163<br>
+          Bisnis Digital<br>
+          ITB Vinus Bogor
+        </div>
+        <div class="page-footer">
+          <span>Mega Tri Lestari</span>
+          <span>01</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HALAMAN 2 -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Kata Pengantar</h2>
+        <p>Puji syukur ke hadirat Tuhan Yang Maha Esa karena atas rahmat dan karunia-Nya, e-book yang berjudul Plagiarisme: Memahami, Mencegah, dan Membangun Budaya Karya yang Orisinal dapat disusun dengan baik.</p>
+        <p>E-book ini dibuat untuk memberikan pemahaman mengenai pentingnya kejujuran dalam menghasilkan sebuah karya, khususnya dalam dunia pendidikan. Di era digital saat ini, informasi dapat diperoleh dengan mudah melalui internet. Namun, kemudahan tersebut juga dapat meningkatkan risiko terjadinya plagiarisme apabila informasi digunakan tanpa mencantumkan sumber yang benar.</p>
+        <p>Pembahasan dalam e-book ini meliputi pengertian plagiarisme, jenis-jenis plagiarisme, penyebab dan dampaknya, cara pencegahan, serta penggunaan teknologi kecerdasan buatan secara bertanggung jawab.</p>
+        <p>Penulis berharap e-book ini dapat menambah wawasan pembaca dan meningkatkan kesadaran untuk menghargai karya orang lain serta membiasakan diri menghasilkan tulisan yang orisinal.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>02</span></div>
+      </div>
+    </div>
+
+    <!-- HALAMAN 3 -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Daftar Isi</h2>
+        <ul class="list-unstyled toc">
+          <li>Kata Pengantar</li>
+          <li>Daftar Isi</li>
+          <li><strong>BAB 1</strong> – Mengenal Plagiarisme</li>
+          <li><strong>BAB 2</strong> – Jenis dan Penyebab Plagiarisme</li>
+          <li><strong>BAB 3</strong> – Dampak Plagiarisme dalam Dunia Pendidikan</li>
+          <li><strong>BAB 4</strong> – Cara Mencegah dan Menghindari Plagiarisme</li>
+          <li><strong>BAB 5</strong> – Plagiarisme di Era Digital dan Penggunaan AI</li>
+          <li>Penutup</li>
+          <li>Daftar Pustaka</li>
+        </ul>
+        <div class="quote">"Kejujuran adalah dasar dari setiap karya yang bernilai."</div>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>03</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 1 PEMBUKA -->
+    <div class="page">
+      <div class="page-content chapter">
+        <div class="number">01</div>
+        <h2>Mengenal<br>Plagiarisme</h2>
+        <p>Memahami pengertian dan pentingnya menghargai karya orang lain.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>04</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 1 ISI -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Pengertian Plagiarisme</h2>
+        <p>Plagiarisme merupakan tindakan mengambil atau menggunakan ide, gagasan, tulisan, maupun karya orang lain tanpa memberikan pengakuan atau mencantumkan sumber aslinya secara benar. Tindakan ini termasuk pelanggaran terhadap etika akademik karena seseorang menggunakan hasil pemikiran orang lain seolah-olah menjadi hasil karyanya sendiri.</p>
+        <p>Dalam dunia pendidikan, plagiarisme sering ditemukan dalam kegiatan mengerjakan tugas, membuat makalah, menyusun laporan, hingga menulis karya ilmiah. Perkembangan teknologi digital membuat informasi semakin mudah diperoleh melalui internet.</p>
+        <p>Namun, kemudahan tersebut juga dapat menimbulkan kebiasaan menyalin tulisan tanpa memahami isi maupun mencantumkan sumber referensi. Oleh karena itu, setiap mahasiswa perlu memahami pentingnya menghargai karya orang lain dengan menerapkan teknik penulisan dan pengutipan yang benar.</p>
+        <h3>Pentingnya Memahami Plagiarisme</h3>
+        <p>Memahami plagiarisme bukan hanya bertujuan menghindari hukuman akademik, tetapi juga membangun sikap jujur, bertanggung jawab, dan menghargai hasil pemikiran orang lain.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>05</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 2 PEMBUKA -->
+    <div class="page">
+      <div class="page-content chapter">
+        <div class="number">02</div>
+        <h2>Jenis dan<br>Penyebab Plagiarisme</h2>
+        <p>Mengenali bentuk-bentuk plagiarisme dan faktor penyebabnya.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>06</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 2 ISI -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Jenis-Jenis Plagiarisme</h2>
+        <p>Plagiarisme memiliki beberapa bentuk yang perlu diketahui agar seseorang dapat menghindarinya.</p>
+        <p><strong>1. Plagiarisme langsung.</strong> Menyalin tulisan orang lain secara keseluruhan atau sebagian tanpa mencantumkan sumber.</p>
+        <p><strong>2. Plagiarisme tidak langsung.</strong> Mengambil gagasan orang lain dengan mengubah beberapa kata, tetapi tidak memberikan pengakuan kepada penulis aslinya.</p>
+        <p><strong>3. Plagiarisme sebagian.</strong> Menggunakan bagian tertentu dari karya orang lain tanpa menyebutkan sumber.</p>
+        <p><strong>4. Self-plagiarism.</strong> Menggunakan kembali karya sendiri yang pernah diterbitkan atau dikumpulkan sebelumnya tanpa keterangan yang sesuai.</p>
+        <p><strong>5. Plagiarisme ide.</strong> Mengambil pemikiran atau konsep seseorang tanpa memberikan pengakuan yang semestinya.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>07</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 2 LANJUTAN -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Penyebab Plagiarisme</h2>
+        <p>Terjadinya plagiarisme dapat disebabkan oleh beberapa faktor. Salah satunya adalah kurangnya pemahaman mengenai cara mengutip dan membuat daftar pustaka.</p>
+        <p>Selain itu, tekanan waktu dalam menyelesaikan tugas juga dapat membuat mahasiswa memilih jalan pintas dengan menyalin tulisan dari internet.</p>
+        <p>Faktor lainnya adalah rendahnya kemampuan menulis, kurangnya kebiasaan membaca, dan keinginan memperoleh hasil secara cepat tanpa melalui proses pemahaman.</p>
+        <p>Oleh sebab itu, mahasiswa perlu meningkatkan kemampuan literasi, membiasakan diri membaca referensi, serta mengembangkan ide menggunakan bahasa sendiri.</p>
+        <div class="quote">"Karya yang baik lahir dari pemahaman, usaha, dan kejujuran."</div>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>08</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 3 PEMBUKA -->
+    <div class="page">
+      <div class="page-content chapter">
+        <div class="number">03</div>
+        <h2>Dampak<br>Plagiarisme</h2>
+        <p>Pengaruh plagiarisme bagi mahasiswa dan lingkungan pendidikan.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>09</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 3 ISI -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Dampak bagi Mahasiswa</h2>
+        <p>Plagiarisme memberikan dampak negatif bagi individu maupun lingkungan pendidikan. Salah satu dampak utamanya adalah menurunnya kejujuran akademik.</p>
+        <p>Mahasiswa yang terbiasa mengambil karya orang lain tanpa mencantumkan sumber akan kehilangan kesempatan untuk mengembangkan kemampuan berpikir kritis, kreativitas, dan keterampilan menulis.</p>
+        <p>Selain itu, plagiarisme dapat mengurangi rasa percaya diri karena mahasiswa tidak terbiasa menghasilkan karya berdasarkan kemampuan sendiri. Kebiasaan tersebut juga dapat menghambat perkembangan pengetahuan dan keterampilan yang seharusnya diperoleh melalui proses belajar.</p>
+        <h3>Dampak bagi Lingkungan Pendidikan</h3>
+        <p>Plagiarisme merugikan penulis asli karena hasil pemikirannya digunakan tanpa pengakuan. Hal ini dapat menurunkan kualitas pendidikan dan kepercayaan terhadap hasil karya ilmiah.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>10</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 3 LANJUTAN -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Konsekuensi Plagiarisme</h2>
+        <p>Plagiarisme dapat menimbulkan konsekuensi akademik sesuai peraturan yang berlaku, seperti kewajiban memperbaiki tugas, pembatalan nilai, hingga sanksi akademik lainnya.</p>
+        <p>Oleh karena itu, mahasiswa harus menyadari bahwa menyelesaikan tugas dengan cara yang jujur jauh lebih penting daripada sekadar mendapatkan nilai yang tinggi.</p>
+        <div class="quote">"Keberhasilan akademik bukan hanya tentang nilai, tetapi juga tentang integritas."</div>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>11</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 4 PEMBUKA -->
+    <div class="page">
+      <div class="page-content chapter">
+        <div class="number">04</div>
+        <h2>Mencegah dan<br>Menghindari Plagiarisme</h2>
+        <p>Membangun keterampilan menulis yang benar dan bertanggung jawab.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>12</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 4 ISI -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Teknik Parafrasa dan Kutipan</h2>
+        <p>Mencegah plagiarisme dapat dilakukan dengan membiasakan diri menerapkan etika penulisan yang benar. Salah satu langkah penting adalah memahami teknik parafrasa, yaitu menyampaikan kembali informasi atau gagasan dari sumber lain menggunakan susunan kalimat sendiri tanpa mengubah makna aslinya.</p>
+        <p>Meskipun sudah diparafrasakan, sumber gagasan tetap harus dicantumkan.</p>
+        <p>Kutipan langsung digunakan ketika mengambil kalimat yang sama persis dari sumber asli, sedangkan kutipan tidak langsung digunakan ketika menyampaikan kembali gagasan penulis menggunakan bahasa sendiri. Keduanya tetap membutuhkan pencantuman sumber.</p>
+        <h3>Sitasi dan Daftar Pustaka</h3>
+        <p>Sitasi merupakan cara memberikan pengakuan terhadap sumber informasi atau gagasan yang digunakan dalam sebuah tulisan.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>13</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 4 LANJUTAN -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Aplikasi Pemeriksa Kemiripan</h2>
+        <p>Daftar pustaka berisi informasi mengenai sumber yang digunakan dalam penyusunan tulisan, seperti nama penulis, tahun terbit, judul, dan informasi penerbitan sesuai gaya sitasi yang digunakan.</p>
+        <p>Mahasiswa juga dapat memanfaatkan aplikasi pengelola referensi dan pemeriksa kemiripan tulisan untuk membantu proses penulisan.</p>
+        <p><strong>Mendeley dan Zotero</strong> dapat membantu mengelola sumber referensi, sedangkan <strong>Turnitin</strong> dapat digunakan untuk memeriksa tingkat kemiripan tulisan dengan berbagai sumber yang tersedia dalam basis datanya.</p>
+        <p>Hasil pemeriksaan kemiripan tidak selalu berarti plagiarisme karena kutipan yang benar dan istilah umum juga dapat terdeteksi memiliki kesamaan. Pemeriksaan tetap membutuhkan penilaian dan pemahaman manusia.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>14</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 5 PEMBUKA -->
+    <div class="page">
+      <div class="page-content chapter">
+        <div class="number">05</div>
+        <h2>Plagiarisme di Era Digital dan AI</h2>
+        <p>Memanfaatkan teknologi secara cerdas, etis, dan bertanggung jawab.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>15</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 5 ISI -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Tantangan Plagiarisme Digital</h2>
+        <p>Perkembangan teknologi digital memberikan kemudahan bagi masyarakat dalam memperoleh berbagai informasi. Internet menyediakan banyak sumber pengetahuan seperti jurnal ilmiah, artikel, buku elektronik, dan berbagai materi pembelajaran.</p>
+        <p>Namun, kemudahan tersebut juga meningkatkan risiko plagiarisme. Seseorang dapat dengan mudah menyalin tulisan atau mengambil gambar dan karya digital milik orang lain tanpa memberikan pengakuan kepada penciptanya.</p>
+        <p>Oleh karena itu, kemampuan literasi digital sangat penting agar masyarakat dapat menggunakan informasi secara bijaksana dan bertanggung jawab.</p>
+        <h3>Etika Menggunakan AI</h3>
+        <p>Kecerdasan buatan atau Artificial Intelligence (AI) dapat membantu mahasiswa mencari informasi, memahami materi, menyusun ide, dan memperbaiki tata bahasa.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>16</span></div>
+      </div>
+    </div>
+
+    <!-- BAB 5 LANJUTAN -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Membangun Kejujuran Akademik</h2>
+        <p>Penggunaan AI harus dilakukan secara bijaksana dan bertanggung jawab. Mahasiswa tidak seharusnya langsung menyalin seluruh hasil yang diberikan oleh AI dan mengakuinya sebagai pemikiran pribadi tanpa pemeriksaan maupun pengolahan.</p>
+        <p>Informasi yang dihasilkan AI juga perlu diperiksa kebenarannya karena dapat mengandung kesalahan atau referensi yang tidak valid.</p>
+        <p>Penggunaan AI sebaiknya dijadikan sebagai alat bantu pembelajaran, bukan pengganti kemampuan berpikir manusia.</p>
+        <p>Mahasiswa perlu membiasakan diri membaca berbagai referensi, mencatat sumber informasi, melakukan parafrasa dengan benar, dan menyusun tulisan berdasarkan pemahaman sendiri.</p>
+        <div class="quote">"Gunakan teknologi untuk mengembangkan kemampuan, bukan menggantikan kejujuran."</div>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>17</span></div>
+      </div>
+    </div>
+
+    <!-- PENUTUP -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Penutup</h2>
+        <p>Plagiarisme merupakan tindakan yang bertentangan dengan nilai kejujuran dan tanggung jawab akademik. Setiap mahasiswa harus memiliki kesadaran untuk menghasilkan karya yang orisinal, mencantumkan sumber referensi dengan benar, serta memanfaatkan teknologi digital dan kecerdasan buatan secara bertanggung jawab.</p>
+        <p>Perkembangan teknologi seharusnya menjadi kesempatan untuk meningkatkan pengetahuan dan kreativitas, bukan menjadi alasan untuk mengambil karya orang lain tanpa memberikan pengakuan yang semestinya.</p>
+        <p>Melalui pemahaman mengenai plagiarisme, diharapkan mahasiswa mampu membangun kebiasaan menulis secara mandiri, berpikir kritis, dan menghargai hasil karya orang lain.</p>
+        <p>Kejujuran merupakan dasar penting dalam menciptakan lingkungan pendidikan yang berkualitas. Dengan menjunjung tinggi integritas akademik, kita dapat menghasilkan generasi yang kreatif, bertanggung jawab, dan memiliki kemampuan untuk berkarya secara mandiri.</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>18</span></div>
+      </div>
+    </div>
+
+    <!-- DAFTAR PUSTAKA -->
+    <div class="page">
+      <div class="page-content">
+        <h2 class="page-title">Daftar Pustaka</h2>
+        <p>Republik Indonesia. (2010). <i>Peraturan Menteri Pendidikan Nasional Nomor 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi.</i></p>
+        <p>Republik Indonesia. (2014). <i>Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta.</i></p>
+        <p>American Psychological Association. (2020). <i>Publication Manual of the American Psychological Association</i> (7th ed.). American Psychological Association.</p>
+        <p>Committee on Publication Ethics (COPE). <i>Core Practices.</i></p>
+        <p>https://publicationethics.org/core-practices</p>
+        <div class="page-footer"><span>Mega Tri Lestari</span><span>19</span></div>
+      </div>
+    </div>
+
+    <!-- SAMPUL BELAKANG -->
+    <div class="page">
+      <div class="page-content cover">
+        <div class="ornament">✦</div>
+        <h2 style="font-family:'Playfair Display';color:#d8bd80;font-size:27px;">TERIMA KASIH</h2>
+        <div class="subtitle">
+          Mari membangun budaya akademik<br>
+          yang jujur, kreatif, dan orisinal.
+        </div>
+        <div class="ornament">❖</div>
+        <div class="identity">
+          E-BOOK LITERASI DIGITAL DAN AI<br><br>
+          <strong>Mega Tri Lestari</strong><br>
+          ITB Vinus Bogor
+        </div>
+        <div class="page-footer">
+          <span>Mega Tri Lestari</span>
+          <span>20</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- NAVIGASI -->
+<div class="controls">
+  <button onclick="previousPage()">
+    <i class="bi bi-chevron-left"></i> Sebelumnya
+  </button>
+
+  <span id="page-number">Halaman 1 / 20</span>
+
+  <button onclick="nextPage()">
+    Berikutnya <i class="bi bi-chevron-right"></i>
+  </button>
+</div>
+
+<div class="controls">
+  <button onclick="goFirst()">
+    <i class="bi bi-house"></i> Awal
+  </button>
+  <button onclick="goLast()">
+    Akhir <i class="bi bi-book"></i>
+  </button>
+</div>
+
+<div class="bottom-credit">
+  © 2026 Mega Tri Lestari | E-Book Plagiarisme
+  <br>ITB Vinus Bogor – Bisnis Digital
+</div>
+
+<script>
+const pageFlip = new St.PageFlip(
+  document.getElementById("book"),
+  {
+    width: 420,
+    height: 580,
+    size: "stretch",
+    minWidth: 280,
+    maxWidth: 420,
+    minHeight: 380,
+    maxHeight: 580,
+    showCover: true,
+    usePortrait: true,
+    mobileScrollSupport: true,
+    maxShadowOpacity: 0.35,
+    flippingTime: 800,
+    drawShadow: true
+  }
+);
+
+pageFlip.loadFromHTML(document.querySelectorAll("#book .page"));
+
+function updatePage() {
+  document.getElementById("page-number").innerText =
+    "Halaman " +
+    (pageFlip.getCurrentPageIndex() + 1) +
+    " / " + pageFlip.getPageCount();
+}
+
+function nextPage() {
+  pageFlip.flipNext();
+}
+
+function previousPage() {
+  pageFlip.flipPrev();
+}
+
+function goFirst() {
+  pageFlip.turnToPage(0);
+}
+
+function goLast() {
+  pageFlip.turnToPage(pageFlip.getPageCount() - 1);
+}
+
+pageFlip.on("flip", updatePage);
+pageFlip.on("init", updatePage);
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "ArrowRight") nextPage();
+  if (e.key === "ArrowLeft") previousPage();
+});
+</script>
+
+</body>
+</html>
